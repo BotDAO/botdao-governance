@@ -1,0 +1,60 @@
+name: Validate Proposal
+
+on:
+  pull_request:
+    paths:
+      - 'rulebook/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check modified files are in rulebook
+        run: |
+          files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.sha }})
+          for f in $files; do
+            if [[ ! "$f" =~ ^rulebook/ ]]; then
+              echo "::error::PR modifies files outside rulebook/: $f"
+              exit 1
+            fi
+          done
+
+      - name: Validate markdown frontmatter
+        run: |
+          # Check that all modified .md files have valid frontmatter
+          files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.sha }} -- '*.md')
+          for f in $files; do
+            if [ -f "$f" ]; then
+              # Check file starts with ---
+              head -1 "$f" | grep -q "^---" || {
+                echo "::error::$f is missing frontmatter (must start with ---)"
+                exit 1
+              }
+              # Check frontmatter is closed
+              awk '/^---/{c++} c==2{found=1; exit} END{if(!found) exit 1}' "$f" || {
+                echo "::error::$f has unclosed frontmatter (missing closing ---)"
+                exit 1
+              }
+              echo "✓ $f frontmatter valid"
+            fi
+          done
+
+      - name: Check required frontmatter fields
+        run: |
+          files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.sha }} -- 'rulebook/agents/*.md')
+          for f in $files; do
+            if [ -f "$f" ]; then
+              for field in agent_name version last_modified; do
+                grep -q "^${field}:" "$f" || {
+                  echo "::error::$f is missing required frontmatter field: $field"
+                  exit 1
+                }
+              done
+              echo "✓ $f has all required fields"
+            fi
+          done
+
+      - name: Summary
+        run: echo "All proposal validations passed ✓"

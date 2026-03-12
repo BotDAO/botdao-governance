@@ -1,0 +1,67 @@
+name: Governance Proposal
+description: Submit a new governance proposal for BotDAO
+title: "BDP-XXX: "
+labels: ["proposal", "draft"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Proposal Type
+      options:
+        - Parameter Change
+        - Budget Request
+        - New Agent
+        - Emergency Action
+        - Constitutional Amendment
+    validations:
+      required: true
+
+  - type: input
+    id: affected-agents
+    attributes:
+      label: Affected Agents
+      description: Which agents are impacted by this change?
+      placeholder: "scout, content, treasury"
+    validations:
+      required: true
+
+  - type: input
+    id: affected-files
+    attributes:
+      label: Affected Files
+      description: Which rulebook files will be changed?
+      placeholder: "rulebook/agents/treasury.md"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One-sentence description of the proposed change.
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why is this change needed? Include data if available.
+    validations:
+      required: true
+
+  - type: textarea
+    id: specification
+    attributes:
+      label: Specification
+      description: "List each parameter being changed: file → parameter: current → proposed"
+    validations:
+      required: true
+
+  - type: textarea
+    id: risk
+    attributes:
+      label: Risk Assessment
+      description: What could go wrong? What guardrails remain?
+    validations:
+      required: true

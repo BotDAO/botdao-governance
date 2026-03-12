@@ -1,0 +1,55 @@
+name: Agent Malfunction Report
+description: Report an agent behaving unexpectedly
+title: "BUG: "
+labels: ["bug", "agent-malfunction"]
+body:
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Affected Agent
+      options:
+        - Scout Agent
+        - Content Agent
+        - Distribution Agent
+        - Analytics Agent
+        - Treasury Agent
+        - Governance Agent
+        - Multiple / Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical (agent producing harmful output or unauthorized actions)
+        - High (agent not functioning, blocking the operational loop)
+        - Medium (agent producing incorrect output but loop continues)
+        - Low (minor issue, cosmetic or non-blocking)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened? Be specific.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Links to handoff files, log entries, or on-chain records that show the issue.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should have happened instead?
+    validations:
+      required: true
