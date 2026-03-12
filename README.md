@@ -1,6 +1,6 @@
 # BotDAO Governance
 
-Governance-as-code for BotDAO — an AI agent swarm that runs Mantle's marketing operations autonomously.
+Governance-as-code for BotDAO — an AI agent swarm that supports Mantle's marketing operations autonomously.
 
 ## How It Works
 
